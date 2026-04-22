@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Spy Mission App</title>
+<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h1>Our Super Cool Spy App</h1>
+
+<h2>View Mission</h2>
+<form th:action="@{/viewMissions}" method="get">
+    <label for="agent">Select an Agent:</label>
+    <select name="agent" id="agent">
+        <option th:each="a : ${agents}" th:value="${a}" th:text="${a}"></option>
+    </select>
+    <button type="submit">View Missions</button>
+</form>
+
+<h2>Create Mission</h2>
+<form th:action="@{/createMission}" method="get">
+    <label for="agent2">Select an Agent:</label>
+    <select name="agent" id="agent2">
+        <option th:each="a : ${agents}" th:value="${a}" th:text="${a}"></option>
+    </select>
+    <button type="submit">Create Mission</button>
+</form>
+
+<br>
+<a th:href="@{/}">Back to Home</a>
+</body>
+</html>

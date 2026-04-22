@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>View Missions</title>
+<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2 th:text="'Missions for ' + ${agent}"></h2>
+
+<table>
+<tr><th>Title</th><th>Gadget 1</th><th>Gadget 2</th><th>Actions</th></tr>
+<tr th:each="m : ${missions}">
+  <td th:text="${m.title}"></td>
+  <td th:text="${m.gadget1}"></td>
+  <td th:text="${m.gadget2}"></td>
+  <td>
+    <a th:href="@{'/editMission/' + ${m.id}}">Edit</a> |
+    <a th:href="@{'/deleteMission/' + ${m.id}}">Delete</a>
+  </td>
+</tr>
+</table>
+
+<br>
+<a th:href="@{/}">Back to Home</a>
+</body>
+</html>
